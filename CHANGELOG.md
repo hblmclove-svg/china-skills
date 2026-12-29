@@ -1,0 +1,13 @@
+# 变更记录
+
+## 2026-12-29 — 初始整理与个人定制版
+
+- 从本机 `~/.workbuddy/skills/` 归档小说 skill 14 个（oh-story 13 个 + chinese-novelist 1 个）。
+- 从 `drama-skills-main.zip`（上游 `zenstory-ai/drama-skills` v0.14.3）提取漫剧 skill 12 个。
+- 按用户指定前缀 `china` 完成专属命名与内部引用同步：
+  - `story*` → `china-novel*`（13 个，140 个文件更新）
+  - `short-drama*` → `china-drama*`（12 个，80 个文件更新）
+  - `chinese-novelist` 按用户要求保留原名
+- 保留上游出处、MIT 许可与项目状态目录/脚本文件名，避免破坏兼容；移除本机导入元数据 `_user_meta.json`。
+- 新增 `README.md`、`INSTALL.md`、`MY-WORKFLOW.md`、`MY-DRAMA-WORKFLOW.md`、`SOURCES.md`、`scripts/install.sh`、`scripts/check.sh`。
+- 初始化 Git 仓库并推送至 GitHub 个人仓库 `china-skills`。

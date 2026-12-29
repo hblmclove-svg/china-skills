@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+.playwright-cli/
+.superpowers/
+__pycache__/
+node_modules/
