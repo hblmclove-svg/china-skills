@@ -11,6 +11,7 @@
 | `skills/china-novel*` | 小说工具箱（原 oh-story 套件）：路由、长/短篇写作、拆文、扫榜、审稿、去 AI 味、封面、发布资料、导入、环境部署 | 13 个，上游 `0.14.0` |
 | `skills/china-drama*` | 漫剧/短剧工具箱（原 drama-skills 套件）：立项路由、原著分析、对标拆解、开发、剧本、视觉设定、分镜、图片/视频提示词、生产、剪辑、审查 | 12 个，上游 `0.14.3` |
 | `skills/chinese-novelist` | 一体化中文小说创作（保留原名）：三层问答、偏好记忆、中断续写、章节校验、本地书房 | 1 个，v`2.4.0`（MIT） |
+| `tools/china-publisher` | 番茄小说章节批量上传工具（个人改名版）：定时/立即/草稿/改内容/改排期、逐章核对、缺口体检 | 上游 `fanqie-publisher`，详见 [USAGE.md](tools/china-publisher/USAGE.md) |
 | `MY-WORKFLOW.md` | 我自己的小说写作 SOP 与踩坑记录 | — |
 | `MY-DRAMA-WORKFLOW.md` | 漫剧全流程速记（五份 Markdown + 连戏锁 + 确认后生产） | — |
 | `INSTALL.md` | 一键恢复 / 安装 / 校验 / 更新上游 | — |
@@ -27,6 +28,8 @@ bash scripts/check.sh
 ```
 
 重启 WorkBuddy 后，直接说「用 `china-novel-long-write` 继续写」或「用 `china-drama` 开个漫剧项目」。
+
+番茄批量上传工具在 `tools/china-publisher/`，按 [USAGE.md](tools/china-publisher/USAGE.md) 启动：`bash tools/china-publisher/start.sh`（Windows 双击 `start.bat`）。
 
 ## 命名对照（改名前后）
 

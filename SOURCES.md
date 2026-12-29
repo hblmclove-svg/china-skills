@@ -24,10 +24,16 @@
 - 许可：MIT，见 `skills/chinese-novelist/LICENSE`（Copyright (c) 2026 PenglongHuang）
 - 说明：归档时移除了 WorkBuddy 本机导入元数据 `_user_meta.json`，其余文件原样保留
 
-## 4. 本仓库新增内容
+## 4. fanqie-publisher（番茄批量上传工具，个人改名版，位于 `tools/china-publisher/`）
+
+- 上游：`https://github.com/rockbenben/fanqie-publisher`
+- 许可：MIT，见 `tools/china-publisher/LICENSE`（Copyright (c) 2026 rockbenben）
+- 本人改动：`fanqie_upload.py` → `china_publisher.py`、`fanqie_gui.py` → `china_publisher_gui.py`、`run.sh/.bat` → `start.sh/.bat`、日志与环境变量同步改名、GUI 标题与项目链接改为本仓库；新增 `USAGE.md` 使用说明；剔除登录会话、配置、日志、错误截图、IDE 与示例备份等个人/运行文件
+
+## 5. 本仓库新增内容
 
 `README.md`、`INSTALL.md`、`MY-WORKFLOW.md`、`MY-DRAMA-WORKFLOW.md`、`SOURCES.md`、`CHANGELOG.md`、`scripts/install.sh`、`scripts/check.sh` 为本人整理编写的使用说明与辅助脚本，可自由使用。
 
-## 5. 隐私检查
+## 6. 隐私检查
 
-归档前已扫描全部 skill 文件，未发现 API Key、Token 或账号密码等敏感凭据；`china-novel-cover` 需要 `GPT_IMAGE_API_KEY` 仅作环境变量声明，实际密钥不入库。
+归档前已扫描全部文件，未发现 API Key、Token 或账号密码等敏感凭据；`china-novel-cover` 需要 `GPT_IMAGE_API_KEY` 仅作环境变量声明，实际密钥不入库。番茄上传工具的 `.auth_*.json` / `.auth_state.json`（含登录 Cookie）、`config.json`（含本地章节路径）、日志与错误截图均已排除并加入 `.gitignore`。

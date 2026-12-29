@@ -25,7 +25,18 @@ bash scripts/check.sh
 - **Codex CLI / ZCode / Antigravity / OpenClaw**：参考 `skills/china-novel-setup/UPGRADING.md` 与 `skills/china-novel-setup/references/deploy-*.md`。调用前缀随宿主变化：`/china-novel-*`、`$china-novel-*`、`/skill china-novel-*` 等。
 - **漫剧套件运行依赖**：带脚本的 7 个技能需 Python 3.9+；`china-drama-edit`（剪辑）与 `china-drama-breakdown`（对标视频测量/反推）另需 `ffmpeg` / `ffprobe`；可选 Remotion 复杂字幕另需 Node.js/npm/npx。
 
-## 四、校验
+## 四、番茄批量上传工具（china-publisher）
+
+位于 `tools/china-publisher/`，与 skill 分开存放，不需要装进 `~/.workbuddy/skills/`：
+
+```bash
+cd tools/china-publisher
+bash start.sh          # macOS / Linux；Windows 双击 start.bat
+```
+
+首次运行自动装 `playwright` 与 Chromium 内核（需 Python 3.10+ 带 tkinter）。完整用法见 [tools/china-publisher/USAGE.md](tools/china-publisher/USAGE.md)。登录会话 `.auth_*.json`、配置 `config.json` 与日志均不入库。
+
+## 五、校验
 
 ```bash
 bash scripts/check.sh
@@ -33,7 +44,7 @@ bash scripts/check.sh
 
 检查 26 个 skill 目录、`SKILL.md` 的 `name` 字段与版本文件是否齐全。
 
-## 五、后续更新上游
+## 六、后续更新上游
 
 本仓库是**当时在用版本的定制快照**，不会自动同步上游。更新方法：
 

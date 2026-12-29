@@ -40,6 +40,16 @@ done
 if [[ -f "$TARGET/china-novel/VERSION" ]]; then
   echo "小说套件（原 oh-story）版本: $(cat "$TARGET/china-novel/VERSION")"
 fi
+
+PUBLISHER="$REPO_ROOT/tools/china-publisher"
+for f in china_publisher.py china_publisher_gui.py start.sh start.bat requirements.txt LICENSE USAGE.md; do
+  if [[ ! -f "$PUBLISHER/$f" ]]; then
+    echo "✗ 缺失 china-publisher 文件: $f"
+    errors=$((errors + 1))
+  fi
+done
+[[ $errors -eq 0 ]] && echo "✓ china-publisher（番茄批量上传工具）齐全"
+
 if [[ $errors -gt 0 ]]; then
   echo "校验失败：$errors 项异常" >&2
   exit 1

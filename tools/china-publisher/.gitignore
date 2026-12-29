@@ -1,0 +1,23 @@
+# 登录会话与 Cookie（严禁入库）
+.auth_*.json
+.auth_state.json
+.auth_state.json.tmp
+*.tmp
+.gui_state.json
+.env
+
+# 本地配置与运行时产物
+config.json
+chapters/
+china_publisher_error.log
+china_publisher_error.log.*
+error_*.png
+tools/*/logs/
+
+# Python / IDE / OS
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+.vscode/
+.DS_Store
