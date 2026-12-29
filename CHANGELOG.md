@@ -22,3 +22,11 @@
 
 - 按用户要求从仓库删除 `skills/chinese-novelist`（上游 `PenglongHuang/chinese-novelist-skill` v2.4.0），仓库现保留 25 个 `china-*` skill + `tools/china-publisher`。
 - 同步清理 `README.md`、`INSTALL.md`、`SOURCES.md`、`MY-WORKFLOW.md`、`tools/china-publisher/USAGE.md` 与 `scripts/check.sh` 中的相关引用；本机 `~/.workbuddy/skills/chinese-novelist` 未改动。
+
+## 2026-12-29 — 全量体检与优化
+
+- 修复改名遗漏导致的真实断裂：`china-drama/assets/project-template/short-drama.json` → `china-drama.json`（`project_tool.py init` 实测通过）；`references/zcode/commands/story*.md` → `china-novel*.md`（14 个命令与部署清单一致）。
+- 清理 `story` 作为技能名的残留引用：`generate-opencode-assets.mjs`、`deploy-antigravity-skills.js`、`generate-codex-agents.mjs`、`story_hook_cli.js`、5 份 `AGENTS.md.tmpl`、Antigravity 规则、部署文档与路由入口；OpenCode 资产生成实测 14 个命令全部指向 `china-novel`。
+- 补齐上游依赖 `skills/browser-cdp`（扫榜 CDP 前置与 setup 的 14 个已知 skill 之一），仓库共 26 个 skill。
+- `china-publisher` 品牌统一：`start.sh` 提示改 `start.sh`、`start.bat` 弹窗标题改 `china-publisher`、`FanqieGUI` → `ChinaPublisherGUI`、GUI 异常提示改 `start.bat / start.sh`；平台域名与注入 JS 标识符保留。
+- 增强 `scripts/install.sh`（安装后自动校验）与 `scripts/check.sh`（关键模板、旧名残留、启动提示、可执行权限检查，支持 `--deep` 全量语法检查与指定目录校验）；实测临时目录一键安装 26/26 通过。

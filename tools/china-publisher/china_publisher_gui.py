@@ -367,7 +367,7 @@ class _SharedBrowser:
 
 
 # ---------------------------------------------------------------------------
-# 主 GUI（其下先是两个模块级小辅助 looks_like_missing_browser / _dlg_alive，再是 FanqieGUI 类）
+# 主 GUI（其下先是两个模块级小辅助 looks_like_missing_browser / _dlg_alive，再是 ChinaPublisherGUI 类）
 # ---------------------------------------------------------------------------
 def looks_like_missing_browser(error) -> bool:
     """判断错误是否为"Playwright 浏览器内核未安装/损坏"。
@@ -376,7 +376,7 @@ def looks_like_missing_browser(error) -> bool:
     launch() 会抛此类错误。它是所有「点下去没反应」里最常见、也最容易自己修的
     一种：识别它就能给出可一键执行的修复，而不是让人对着报错猜。
 
-    放模块级而不是 FanqieGUI 的静态方法：_SharedBrowser（在 GUI 之外、无权
+    放模块级而不是 ChinaPublisherGUI 的静态方法：_SharedBrowser（在 GUI 之外、无权
     访问 GUI）也要用它给 ensure() 的失败置位。
     """
     s = str(error).lower()
@@ -444,7 +444,7 @@ def _dlg_alive(w):
         return False
 
 
-class FanqieGUI:
+class ChinaPublisherGUI:
 
     def __init__(self):
         self.root = tk.Tk()
@@ -3099,7 +3099,7 @@ class FanqieGUI:
                 "手动安装",
                 "你也可以手动在命令行运行：\n"
                 "    python -m playwright install chromium\n\n"
-                "或重新运行 run.bat / run.sh（会自动补装）。")
+                "或重新运行 start.bat / start.sh（会自动补装）。")
 
     def _install_browser_async(self):
         self._log("正在下载安装浏览器内核（chromium）…完成前请勿操作。")
@@ -3800,7 +3800,7 @@ class FanqieGUI:
 
     # 章节号表达式解析用 china_publisher 的共用实现（CLI 的 --chapters 同一套）。
     # 保留这个别名不是历史包袱: test_chapter_filter / test_adversarial_campaign
-    # 都拿 FanqieGUI._parse_chapter_spec 当入口攻击解析器（极端表达式、
+    # 都拿 ChinaPublisherGUI._parse_chapter_spec 当入口攻击解析器（极端表达式、
     # 全角、悬空区间），删掉会让那三个套件直接崩。
     _parse_chapter_spec = staticmethod(parse_chapter_spec)
 
@@ -5875,11 +5875,11 @@ class FanqieGUI:
 if __name__ == "__main__":
     setup_logging(UPLOAD_LOG_FILE)
     try:
-        app = FanqieGUI()
+        app = ChinaPublisherGUI()
         app.run()
     except Exception as e:
         logger.exception("启动异常")
-        # 隐藏控制台（run.bat 后台静默启动）或 pythonw 下 raise 无可见输出，改用 messagebox 告知用户
+        # 隐藏控制台（start.bat 后台静默启动）或 pythonw 下 raise 无可见输出，改用 messagebox 告知用户
         try:
             _r = tk.Tk()
             _r.withdraw()

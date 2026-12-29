@@ -56,7 +56,7 @@ export const COMMANDS = [
   ["china-novel-short-analyze", "短篇网文拆文。拆解爆款短篇的故事核、结构、情感线和反转设计。", "请使用 china-novel-short-analyze skill，帮助我拆解短篇小说。"],
   ["china-novel-short-scan", "短篇网文扫榜。分析知乎盐言、番茄短故事、七猫、黑岩、点众等平台热门数据。", "请使用 china-novel-short-scan skill，帮助我扫描和分析短篇网文榜单数据。"],
   ["china-novel-short-write", "短篇网文写作。辅助短篇小说创作，从构思到成稿。", "请使用 china-novel-short-write skill，帮助我进行短篇网文写作。"],
-  ["story", "网文工具箱路由入口。根据模糊意图自动分发到对应的写作、拆文或扫榜工具。", "请使用 story skill，根据我的需求自动路由到合适的网文写作工具。"],
+  ["china-novel", "网文工具箱路由入口。根据模糊意图自动分发到对应的写作、拆文或扫榜工具。", "请使用 china-novel skill，根据我的需求自动路由到合适的网文写作工具。"],
 ]
 
 const USAGE =

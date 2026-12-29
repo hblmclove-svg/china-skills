@@ -12,7 +12,7 @@
 | `skills/china-novel-setup/references/templates/agents/*.md` | `.claude/agents/*.md` | china-novel-setup managed | replace | 7 agent files exist |
 | `skills/china-novel-setup/references/agent-references/` | `.claude/skills/china-novel-setup/references/agent-references/` | china-novel-setup managed | recursive replace (`--prune-orphans`) | all `agent-references/` refs resolve |
 | `skills/china-novel-setup/references/templates/settings-hooks.json` | `.claude/settings.local.json` | user+managed | replace managed registrations by stable hook identity | hook JSON valid；旧 matcher 注册已迁移、当前模板命令各一份、用户 hook 保留 |
-| `skills/china-novel-setup/scripts/merge-hooks.js` | 部署时执行，不复制到项目 | china-novel-setup helper | execute (`--host claude`) | 替换已知 story hook 注册、保留用户 hooks/顶层字段，v24→v25 迁移与重复执行幂等 |
+| `skills/china-novel-setup/scripts/merge-hooks.js` | 部署时执行，不复制到项目 | china-novel-setup helper | execute (`--host claude`) | 替换已知 china-novel hook 注册、保留用户 hooks/顶层字段，v24→v25 迁移与重复执行幂等 |
 | `skills/china-novel-setup/scripts/copy-path-safety.js` | 每个递归复制步骤前执行，不复制到项目专用目录 | china-novel-setup helper | execute | JSON 仅 `copy_allowed: true` 时允许复制；symlink 同对象 no-op；target 位于 source 内时停止 |
 | generated sentinel | `.story-deployed` | china-novel-setup managed | replace | contains `agents_version`, `setup_skill_version`, `target_cli`, `resolver_strategy`, `references_dir` |
 

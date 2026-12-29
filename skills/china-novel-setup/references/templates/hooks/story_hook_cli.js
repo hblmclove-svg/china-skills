@@ -146,8 +146,8 @@ function checkVersionUpdate(root) {
   if (process.env.STORY_NO_UPDATE_CHECK) return ""
   const home = process.env.HOME || process.env.USERPROFILE || os.homedir() || ""
   const candidates = [
-    path.join(root, ".claude", "skills", "story", "VERSION"),
-    home ? path.join(home, ".claude", "skills", "story", "VERSION") : "",
+    path.join(root, ".claude", "skills", "china-novel", "VERSION"),
+    home ? path.join(home, ".claude", "skills", "china-novel", "VERSION") : "",
   ].filter(Boolean)
   const vfile = candidates.find((candidate) => fs.existsSync(candidate))
   if (!vfile) return ""

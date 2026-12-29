@@ -12,7 +12,7 @@ const path = require("node:path");
 
 const KNOWN_SKILLS = Object.freeze([
   "browser-cdp",
-  "story",
+  "china-novel",
   "china-novel-cover",
   "china-novel-deslop",
   "china-novel-import",

@@ -2,7 +2,7 @@
 
 > 个人定制版与备份手册 · 整理日期：2026-12-29 · 统一前缀 `china`
 
-把本机实际在用的两套创作 skill 归档，并把 `story-*`、`short-drama-*` 全部改名为 **`china-*` 专属命名空间**（内部引用已同步重写），配上「怎么装、怎么选、怎么按流程写」的说明，换设备或隔久了都能一键还原。
+把本机实际在用的两套创作 skill 归档，并把 `story-*`、`short-drama-*` 全部改名为 **`china-*` 专属命名空间**（内部引用已同步重写），另补齐扫榜所需的 `browser-cdp` 依赖，配上「怎么装、怎么选、怎么按流程写」的说明，换设备或隔久了都能一键还原。
 
 ## 目录概览
 
@@ -10,20 +10,21 @@
 | --- | --- | --- |
 | `skills/china-novel*` | 小说工具箱（原 oh-story 套件）：路由、长/短篇写作、拆文、扫榜、审稿、去 AI 味、封面、发布资料、导入、环境部署 | 13 个，上游 `0.14.0` |
 | `skills/china-drama*` | 漫剧/短剧工具箱（原 drama-skills 套件）：立项路由、原著分析、对标拆解、开发、剧本、视觉设定、分镜、图片/视频提示词、生产、剪辑、审查 | 12 个，上游 `0.14.3` |
+| `skills/browser-cdp` | Chrome CDP 登录态复用（扫榜脚本与 setup 的 14 个已知 skill 之一，保持原名） | 1 个 |
 | `tools/china-publisher` | 番茄小说章节批量上传工具（个人改名版）：定时/立即/草稿/改内容/改排期、逐章核对、缺口体检 | 上游 `fanqie-publisher`，详见 [USAGE.md](tools/china-publisher/USAGE.md) |
 | `MY-WORKFLOW.md` | 我自己的小说写作 SOP 与踩坑记录 | — |
 | `MY-DRAMA-WORKFLOW.md` | 漫剧全流程速记（五份 Markdown + 连戏锁 + 确认后生产） | — |
 | `INSTALL.md` | 一键恢复 / 安装 / 校验 / 更新上游 | — |
 | `SOURCES.md` | 上游来源、原作者署名与许可 | — |
 | `CHANGELOG.md` | 整理与改名记录 | — |
-| `scripts/install.sh` | 一键还原 25 个 skill 到 WorkBuddy | — |
-| `scripts/check.sh` | 校验 25 个 skill 齐全且 `name` 字段一致 | — |
+| `scripts/install.sh` | 一键还原 26 个 skill 到 WorkBuddy，装完自动校验 | — |
+| `scripts/check.sh` | 校验 26 个 skill、`name` 字段、关键模板、启动脚本与权限；`--deep` 追加全量语法检查 | — |
 
 ## 30 秒恢复
 
 ```bash
-bash scripts/install.sh
-bash scripts/check.sh
+bash scripts/install.sh          # 自动安装并校验
+bash scripts/check.sh --deep     # 需要时做全量脚本语法检查
 ```
 
 重启 WorkBuddy 后，直接说「用 `china-novel-long-write` 继续写」或「用 `china-drama` 开个漫剧项目」。
@@ -37,7 +38,7 @@ bash scripts/check.sh
 | `story` / `story-setup` / `story-long-write` … | `china-novel` / `china-novel-setup` / `china-novel-long-write` … |
 | `short-drama` / `short-drama-write` / `short-drama-storyboard` … | `china-drama` / `china-drama-write` / `china-drama-storyboard` … |
 
-> 改名范围包括目录名、`SKILL.md` 的 `name` 字段、文档与脚本里的调用名（`/story-*` → `/china-novel-*`、`$short-drama-*` → `$china-drama-*` 等）；上游出处链接、项目状态目录 `.story-deployed` 和内部脚本文件名保持原样，避免破坏兼容。
+> 改名范围包括目录名、`SKILL.md` 的 `name` 字段、ZCode 命令文件名、文档与脚本里的调用名（`/story-*` → `/china-novel-*`、`$short-drama-*` → `$china-drama-*` 等）；上游出处链接、项目状态目录 `.story-deployed`、内部脚本/代理文件名与英文语义词保持原样，避免破坏兼容。`browser-cdp` 为上游通用依赖，保持原名。
 
 ## 小说套件速查（13 个）
 

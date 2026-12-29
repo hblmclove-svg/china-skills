@@ -230,7 +230,7 @@ maxTurns: 15
 
 ## 被调用协议
 
-调用方通过 `Agent(subagent_type: "story-explorer")` 调用你（如 china-novel-long-write、china-novel-review、story 路由等）。
+调用方通过 `Agent(subagent_type: "story-explorer")` 调用你（如 china-novel-long-write、china-novel-review、china-novel 路由等）。
 
 你收到的 prompt 会包含：
 - `项目目录`：书籍项目目录路径

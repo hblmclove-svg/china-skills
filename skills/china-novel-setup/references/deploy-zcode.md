@@ -8,11 +8,11 @@
 |-------------|-------------|-------------|------------|------------------|
 | `skills/china-novel-setup/references/zcode/AGENTS.md.tmpl` | `AGENTS.md` | user+managed | managed block merge | contains ZCode `$story-*` routing and capability-based fallback |
 | `skills/china-novel-setup/references/zcode/agents/*.md` | plugin manifest `agents` 注册（不复制到 workspace） | plugin managed | plugin update | 7 个同名专业角色已注册；仅有文件不代表可调用 |
-| repository `skills/{browser-cdp,story*}/` | `.zcode/skills/{browser-cdp,story*}/` | china-novel-setup managed for known skill names | replace known skill dirs only | 14 `SKILL.md` files exist and satisfy ZCode frontmatter limits |
+| repository `skills/{browser-cdp,china-novel*}/` | `.zcode/skills/{browser-cdp,china-novel*}/` | china-novel-setup managed for known skill names | replace known skill dirs only | 14 `SKILL.md` files exist and satisfy ZCode frontmatter limits |
 | `skills/china-novel-setup/references/zcode/commands/` | `.zcode/commands/` | china-novel-setup managed for known command names | replace known command files only | 14 commands have valid names/frontmatter |
 | `skills/china-novel-setup/references/zcode/hooks/story_zcode_hook.js` | `.zcode/hooks/story_zcode_hook.js` | china-novel-setup managed | replace | Node syntax valid; hook contract tests pass |
 | `skills/china-novel-setup/references/templates/hooks/story_hook_core.js` | `.zcode/hooks/story_hook_core.js` | china-novel-setup managed | replace | Node syntax valid; hook contract tests pass |
-| `skills/china-novel-setup/references/zcode/config.json.patch` | merge into `.zcode/config.json` | user+managed | merge by event+matcher+process args | JSON valid; 按下方「ZCode 部署算法」第 4 步 hooks 互斥分支校验——未装 oh-story 插件时 `hooks.enabled=true`、only supported events；已装插件时校验 `.zcode/config.json` 不含（或已移除）这批 oh-story hooks 注册 |
+| `skills/china-novel-setup/references/zcode/config.json.patch` | merge into `.zcode/config.json` | user+managed | merge by event+matcher+process args | JSON valid; 按下方「ZCode 部署算法」第 4 步 hooks 互斥分支校验——未装 oh-story 插件时 `hooks.enabled=true`、only supported events；已装插件时校验 `.zcode/config.json` 不含（或已移除）这批 oh-china-novel hooks 注册 |
 
 ## Agent 边界
 
@@ -27,7 +27,7 @@
 3. 复制 `references/zcode/hooks/story_zcode_hook.js` 和 `references/templates/hooks/story_hook_core.js` 到 `.zcode/hooks/`。
 4. 读取 `references/zcode/config.json.patch` 和现有 `.zcode/config.json`（如只有根 `zcode.json`，仍创建 `.zcode/config.json` 承载 oh-story 项目 Hooks，不改写根文件）：
    - 保留用户所有未知字段、MCP、plugins、skills/commands disable overrides；
-   - **hooks 互斥（避免双触发）**：若本项目经已安装的 oh-story 插件运行（`.zcode-plugin/plugin.json` 的 `hooks.json` 已全局注册 SessionStart/PreToolUse/PostToolUse），则先从 `.zcode/config.json` 移除这批已知 oh-story hooks 注册、保留用户 hooks，再**跳过**下面的 `config.json.patch` hooks 合并，避免同一事件双触发。只有未装插件（直接克隆 / 手动导入 references）时才合并 hooks。不确定时以「ZCode 是否已通过本插件注册这套 hooks」为准；skills/commands/hook 文件/AGENTS 与 config 的非 hook 字段两条路径都照常部署。
+   - **hooks 互斥（避免双触发）**：若本项目经已安装的 oh-story 插件运行（`.zcode-plugin/plugin.json` 的 `hooks.json` 已全局注册 SessionStart/PreToolUse/PostToolUse），则先从 `.zcode/config.json` 移除这批已知 oh-china-novel hooks 注册、保留用户 hooks，再**跳过**下面的 `config.json.patch` hooks 合并，避免同一事件双触发。只有未装插件（直接克隆 / 手动导入 references）时才合并 hooks。不确定时以「ZCode 是否已通过本插件注册这套 hooks」为准；skills/commands/hook 文件/AGENTS 与 config 的非 hook 字段两条路径都照常部署。
    - 合并 hooks（仅未装插件时）：设置 `hooks.enabled: true`；用户已有更大的 `timeoutMs` 时保留，否则取模板值；对 `hooks.events` 的 SessionStart、PreToolUse、PostToolUse 按 `event + matcher + process command + args` 去重追加；不复制 ZCode 不支持的 PreCompact、PostCompact、SessionEnd、SubagentStop、Notification。注：ZCode 3.7+ 忽略项目级 `.zcode/config.json` 的 `hooks`（`config_project_hooks_ignored`），需安装插件或合入用户级 `~/.zcode/cli/config.json` 才会在运行时执行。
 5. 将 `references/zcode/AGENTS.md.tmpl` 按 SKILL.md「项目指令合并」写入根 `AGENTS.md`（`--host zcode`）。
 6. `.story-deployed` 的 `target_cli` 写入 `zcode` 或多端组合，`references_dir` 写 `.zcode/skills/china-novel-setup/references/agent-references`。不创建 Claude 的 `.claude/.agents-pending-restart`。

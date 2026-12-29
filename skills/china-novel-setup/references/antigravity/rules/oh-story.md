@@ -18,7 +18,7 @@ Read the selected skill's `SKILL.md` first, then load references as it directs.
 - Import an existing story: `china-novel-import`
 - Cover generation: `china-novel-cover`
 - Publishing preparation (book title, synopsis, platform tags): `china-novel-publish`
-- Ambiguous story intent: `story`
+- Ambiguous story intent: `china-novel`
 - Project deployment/update: `china-novel-setup`
 - Reuse an authenticated Chrome session: `browser-cdp`
 

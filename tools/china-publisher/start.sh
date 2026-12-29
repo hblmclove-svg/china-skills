@@ -4,7 +4,7 @@
 # macOS 自带的 /usr/bin/python3 通常是 3.9.6，这里不能只看 PATH 里的 python3。
 cd "$(dirname "$0")" || exit 1
 
-# 允许手动指定：CHINA_PUBLISHER_PYTHON=/path/to/python3 bash run.sh
+# 允许手动指定：CHINA_PUBLISHER_PYTHON=/path/to/python3 bash start.sh
 CANDIDATES=()
 if [ -n "$CHINA_PUBLISHER_PYTHON" ]; then
     CANDIDATES+=("$CHINA_PUBLISHER_PYTHON")
@@ -52,14 +52,14 @@ if [ -z "$PY" ]; then
     echo "    macOS:  或到 https://www.python.org/downloads/ 下载 3.12 安装包"
     echo "    Linux:  sudo apt install python3-tk   （并确保 python3 >= 3.10）"
     echo
-    echo "[*] 装好后重新运行 bash run.sh；若已装但未被找到，可直接指定："
-    echo "    CHINA_PUBLISHER_PYTHON=/path/to/python3 bash run.sh"
+    echo "[*] 装好后重新运行 bash start.sh；若已装但未被找到，可直接指定："
+    echo "    CHINA_PUBLISHER_PYTHON=/path/to/python3 bash start.sh"
     exit 1
 fi
 
 echo "[*] Python: $PY ($("$PY" --version 2>&1))"
 
-# 国内网络下载浏览器内核慢时可用镜像加速：CHINA_PUBLISHER_PW_MIRROR=1 bash run.sh
+# 国内网络下载浏览器内核慢时可用镜像加速：CHINA_PUBLISHER_PW_MIRROR=1 bash start.sh
 # （也可自行 export PLAYWRIGHT_DOWNLOAD_HOST=... 覆盖）
 if [ "$CHINA_PUBLISHER_PW_MIRROR" = "1" ] && [ -z "$PLAYWRIGHT_DOWNLOAD_HOST" ]; then
     export PLAYWRIGHT_DOWNLOAD_HOST="https://cdn.npmmirror.com/binaries/playwright"

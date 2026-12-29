@@ -9,6 +9,7 @@
 - 改名映射：`story` → `china-novel`，`story-<x>` → `china-novel-<x>`
 - 归属：各 `SKILL.md` 的 `metadata.openclaw.source` 仍指向上游地址
 - 许可：以 `zenstory-ai/oh-story` 仓库声明为准；本仓库仅作个人备份，不主张著作权
+- 随附依赖：`skills/browser-cdp`（1 个，上游 `oh-story` 内置的 Chrome CDP 登录态复用 skill，供扫榜脚本使用，保持原名）
 
 ## 2. drama-skills（漫剧套件，12 个，已改名 `china-drama*`）
 
@@ -21,11 +22,11 @@
 
 - 上游：`https://github.com/rockbenben/fanqie-publisher`
 - 许可：MIT，见 `tools/china-publisher/LICENSE`（Copyright (c) 2026 rockbenben）
-- 本人改动：`fanqie_upload.py` → `china_publisher.py`、`fanqie_gui.py` → `china_publisher_gui.py`、`run.sh/.bat` → `start.sh/.bat`、日志与环境变量同步改名、GUI 标题与项目链接改为本仓库；新增 `USAGE.md` 使用说明；剔除登录会话、配置、日志、错误截图、IDE 与示例备份等个人/运行文件
+- 本人改动：`fanqie_upload.py` → `china_publisher.py`、`fanqie_gui.py` → `china_publisher_gui.py`、`run.sh/.bat` → `start.sh/.bat`、日志与环境变量同步改名、`FanqieGUI` → `ChinaPublisherGUI`、GUI 标题与项目链接改为本仓库；新增 `USAGE.md` 使用说明；剔除登录会话、配置、日志、错误截图、IDE 与示例备份等个人/运行文件
 
 ## 4. 本仓库新增内容
 
-`README.md`、`INSTALL.md`、`MY-WORKFLOW.md`、`MY-DRAMA-WORKFLOW.md`、`SOURCES.md`、`CHANGELOG.md`、`scripts/install.sh`、`scripts/check.sh` 为本人整理编写的使用说明与辅助脚本，可自由使用。
+`README.md`、`INSTALL.md`、`MY-WORKFLOW.md`、`MY-DRAMA-WORKFLOW.md`、`SOURCES.md`、`CHANGELOG.md`、`scripts/install.sh`、`scripts/check.sh` 为本人整理编写的使用说明与辅助脚本，可自由使用。另对改名后的 skill 做了内部引用修复（模板文件名、ZCode 命令文件名、部署脚本与配置模板中的旧技能名），详见 `CHANGELOG.md`。
 
 ## 5. 隐私检查
 

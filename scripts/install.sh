@@ -25,4 +25,9 @@ for skill_dir in "$REPO_ROOT"/skills/*/; do
 done
 
 echo "完成，已安装/更新 $count 个 skill。重启 WorkBuddy 后生效。"
-echo "可运行 bash scripts/check.sh 校验。"
+if [[ -f "$REPO_ROOT/scripts/check.sh" ]]; then
+  echo "--- 校验安装结果 ---"
+  bash "$REPO_ROOT/scripts/check.sh" "$TARGET"
+else
+  echo "可运行 bash scripts/check.sh 校验。"
+fi

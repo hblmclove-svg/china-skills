@@ -7,7 +7,7 @@
 用户执行 `/china-novel dashboard`，或明确要求打开工作台、查看项目文件时，启动本地 Dashboard：
 
 1. 默认使用**当前工作目录**；用户明确给出目录时改用该目录，须先确认目录存在。
-2. 从当前已加载的 `story` skill 目录定位 `scripts/dashboard-server.mjs`，不硬编码仓库路径、全局 skill 路径或用户主目录。
+2. 从当前已加载的 `china-novel` skill 目录定位 `scripts/dashboard-server.mjs`，不硬编码仓库路径、全局 skill 路径或用户主目录。
 3. 确认 `node` 可用后，以长运行进程执行：
 
    ```bash

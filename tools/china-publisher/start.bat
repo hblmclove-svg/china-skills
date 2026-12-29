@@ -34,7 +34,7 @@ where py >nul 2>nul && set "PYEXE=py"
 if not defined PYEXE where python >nul 2>nul && set "PYEXE=python"
 if not defined PYEXE (
     if "%MODE%"=="hidden" (
-        powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Python not found. Install Python 3.10+ and check Add to PATH. Download: https://www.python.org/downloads/', 'fanqie') | Out-Null"
+        powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Python not found. Install Python 3.10+ and check Add to PATH. Download: https://www.python.org/downloads/', 'china-publisher') | Out-Null"
     ) else (
         echo [ERROR] Python not found. Install Python 3.10+ and check "Add to PATH".
         echo         Download: https://www.python.org/downloads/
@@ -47,7 +47,7 @@ REM ---- check Python version (code uses PEP 604 "X | None" annotations: needs 3
 %PYEXE% -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
 if errorlevel 1 (
     if "%MODE%"=="hidden" (
-        powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Python 3.10+ is required (found an older version). Download: https://www.python.org/downloads/', 'fanqie') | Out-Null"
+        powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Python 3.10+ is required (found an older version). Download: https://www.python.org/downloads/', 'china-publisher') | Out-Null"
     ) else (
         echo [ERROR] Python 3.10+ is required ^(found an older version^).
         echo         Download: https://www.python.org/downloads/
@@ -62,7 +62,7 @@ REM when nothing is missing, no window ever appears.
 %PYEXE% -m pip show playwright >nul 2>nul
 if errorlevel 1 (
     if "%MODE%"=="hidden" (
-        start "fanqie - installing dependencies" /wait cmd /c "echo [INFO] First run: installing Python dependencies... & %PYEXE% -m pip install -r requirements.txt"
+        start "china-publisher - installing dependencies" /wait cmd /c "echo [INFO] First run: installing Python dependencies... & %PYEXE% -m pip install -r requirements.txt"
     ) else (
         echo [INFO] First run: installing Python dependencies...
         %PYEXE% -m pip install -r requirements.txt
@@ -82,7 +82,7 @@ REM (hblmclove-svg/china-skills)。真启动与内部产物名解耦，版本再
 %PYEXE% -c "import sys; from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(headless=True); b.close(); p.stop()" >nul 2>nul
 if errorlevel 1 (
     if "%MODE%"=="hidden" (
-        start "fanqie - installing browser engine" /wait cmd /c "echo [INFO] Installing browser engine (chromium)... & %PYEXE% -m playwright install chromium || (echo [WARN] Install failed - the app offers a one-click retry at login. & pause)"
+        start "china-publisher - installing browser engine" /wait cmd /c "echo [INFO] Installing browser engine (chromium)... & %PYEXE% -m playwright install chromium || (echo [WARN] Install failed - the app offers a one-click retry at login. & pause)"
     ) else (
         echo [INFO] Installing browser engine ^(chromium^)...
         %PYEXE% -m playwright install chromium || (

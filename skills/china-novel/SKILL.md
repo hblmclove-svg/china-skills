@@ -3,7 +3,7 @@ name: china-novel
 description: "网络小说工具箱主入口。根据用户需求自动路由到对应 skill，并可启动本地 Dashboard。触发方式：/china-novel、$china-novel、/china-novel dashboard、/网文、「我想写小说」「记住我的写作习惯」「打开工作台」「检查更新」。"
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
-# story：网文工具箱路由
+# china-novel：网文工具箱路由
 
 识别用户的写作需求，并路由到对应 skill。
 
@@ -40,7 +40,7 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 
 只说 `/china-novel`、看不出意图时，不贴路由表，给四个白话选项：「开一本长篇或接着写」→ `/china-novel-long-write`；「写一篇短篇」→ `/china-novel-short-write`；「把一章改得不那么 AI」→ `/china-novel-deslop`；「更多（拆书、扫榜、导入旧稿、审稿、封面）」→ 再列进阶项。还没部署过（项目根没有 `.story-deployed`）时先建议 `/china-novel-setup`，并说明部署完要新开一个会话再开始，写作助手才会生效。
 
-作者明确要填平台建书资料（书名、简介、标签）时走 `/china-novel-publish`，只说“开书”照常进长篇写作。ClawHub 单独安装的 `story` 不带 china-novel-publish，找不到它时直接告诉作者，请其安装完整技能包，不凭记忆给平台标签。
+作者明确要填平台建书资料（书名、简介、标签）时走 `/china-novel-publish`，只说“开书”照常进长篇写作。ClawHub 单独安装的 `china-novel` 不带 china-novel-publish，找不到它时直接告诉作者，请其安装完整技能包，不凭记忆给平台标签。
 
 ### 导入续写顺序
 

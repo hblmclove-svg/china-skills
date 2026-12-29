@@ -14,7 +14,7 @@ CLI="$SCRIPT_DIR/story_hook_cli.js"
 
 if ! node -e "" >/dev/null 2>&1; then
   if [ "$EVENT" = "session-start" ]; then
-    printf '%s\n' "[WARN] Node.js 18+ not found on PATH: oh-story hooks are disabled. Install Node.js 18+ (https://nodejs.org) and open a new session."
+    printf '%s\n' "[WARN] Node.js 18+ not found on PATH: oh-china-novel hooks are disabled. Install Node.js 18+ (https://nodejs.org) and open a new session."
   elif [ "$EVENT" = "pre-tool-prose-guard" ]; then
     printf '%s\n' "[WARN] Node.js 18+ not found on PATH: prose guard failed open; install Node.js 18+ and open a new session." >&2
   fi
@@ -23,7 +23,7 @@ fi
 
 if [ ! -f "$CLI" ] || [ ! -f "$SCRIPT_DIR/story_hook_core.js" ]; then
   if [ "$EVENT" = "session-start" ]; then
-    printf '%s\n' "[WARN] oh-story hook runtime missing (story_hook_cli.js / story_hook_core.js). Re-run /china-novel-setup to restore .claude/hooks/."
+    printf '%s\n' "[WARN] oh-china-novel hook runtime missing (story_hook_cli.js / story_hook_core.js). Re-run /china-novel-setup to restore .claude/hooks/."
   fi
   exit 0
 fi

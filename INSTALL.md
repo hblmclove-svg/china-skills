@@ -7,7 +7,7 @@ bash scripts/install.sh
 bash scripts/check.sh
 ```
 
-`install.sh` 只复制/覆盖这 25 个 skill 到 `~/.workbuddy/skills/`，不会删除其他 skill，也不会动小说/漫剧项目目录。装完重启 WorkBuddy 生效。
+`install.sh` 只复制/覆盖这 26 个 skill（25 个 `china-*` + `browser-cdp`）到 `~/.workbuddy/skills/`，不会删除其他 skill，也不会动小说/漫剧项目目录，装完自动运行校验；重启 WorkBuddy 生效。
 
 手动等价命令：`cp -R skills/. ~/.workbuddy/skills/`。
 
@@ -17,6 +17,7 @@ bash scripts/check.sh
 
 - **小说（`china-novel*`）**：进入小说项目目录，说「按 `@skill:china-novel-setup` 部署」；会生成项目本地 `skills/`、`AGENTS.md`、`.story-deployed`（记录 `agents_version`、`setup_skill_version`、`target_cli`）。长篇连载推荐这种方式。
 - **漫剧（`china-drama*`）**：入口 `china-drama` 负责立项与路由，项目内按阶段维护 `剧本.md`、`视觉设定.md`、`分镜.md`、`图片提示词.md`、`视频提示词.md`（剪辑时加 `剪辑单.md`）。
+- **`browser-cdp`**：`china-novel-long-scan` / `china-novel-short-scan` 的 CDP 模式前置依赖，也是 `china-novel-setup` 的 14 个已知 skill 之一。
 
 ## 三、其他 Agent 宿主
 
@@ -38,10 +39,11 @@ bash start.sh          # macOS / Linux；Windows 双击 start.bat
 ## 五、校验
 
 ```bash
-bash scripts/check.sh
+bash scripts/check.sh            # 快速校验
+bash scripts/check.sh --deep     # 追加全量 JS / Python / Shell 语法检查
 ```
 
-检查 25 个 skill 目录、`SKILL.md` 的 `name` 字段与版本文件是否齐全。
+检查 26 个 skill 目录、`SKILL.md` 的 `name` 字段、关键模板文件、旧 `story` 技能名残留、china-publisher 核心文件与脚本可执行权限。也可传目录校验安装结果：`bash scripts/check.sh ~/.workbuddy/skills`。
 
 ## 六、后续更新上游
 
@@ -51,5 +53,6 @@ bash scripts/check.sh
 | --- | --- | --- |
 | 小说（原 oh-story） | `china-novel/VERSION` = `0.14.0`；setup `1.3.19`；`agents_version: 51` | 上游 `https://github.com/zenstory-ai/oh-story` 看 Releases，取新版后按同样的 `china-novel*` 命名规则改名并同步引用 |
 | 漫剧（原 drama-skills） | 上游 `0.14.3` | 上游 `https://github.com/zenstory-ai/drama-skills`，取新版后按 `china-drama*` 规则改名 |
+| `browser-cdp`（oh-story 内置依赖） | 随小说套件快照 | 上游 `https://github.com/zenstory-ai/oh-story`，保持原名 |
 
 > 改名速查：`story` → `china-novel`，`story-<x>` → `china-novel-<x>`，`short-drama` → `china-drama`，`short-drama-<x>` → `china-drama-<x>`。

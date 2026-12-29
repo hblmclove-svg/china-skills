@@ -109,7 +109,7 @@ export function adaptBodyForCodex(body, name) {
       ".codex/skills/china-novel-setup/references/agent-references/"
     )
     .replaceAll("当前 Claude 部署", "当前 Codex 部署")
-    .replace(/(?<![A-Za-z0-9_])\/(story(?:-[a-z0-9]+)*)/g, (_, slug) => `$${slug}`)
+    .replace(/(?<![A-Za-z0-9_])\/(china-novel(?:-[a-z0-9]+)*)/g, (_, slug) => `$${slug}`)
     .replaceAll("Claude Code subagent", "Codex custom agent")
   return (
     adapted.trimEnd() +
