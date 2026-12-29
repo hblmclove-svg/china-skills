@@ -31,8 +31,9 @@ bash scripts/check.sh
 
 ```bash
 cd tools/china-publisher
-bash start.sh          # 番茄：macOS / Linux；Windows 双击 start.bat
-bash start-qidian.sh   # 起点：macOS / Linux；Windows 双击 start-qidian.bat
+bash start.sh          # 统一入口：启动时选择番茄 / 起点；Windows 双击 start.bat 弹窗选择
+bash start.sh qidian   # 直达起点（也可 bash start.sh qidian login 透传 CLI）
+bash start.sh fanqie   # 直达番茄
 ```
 
 首次运行自动装 `playwright` 与 Chromium 内核（需 Python 3.10+ 带 tkinter）。完整用法见 [tools/china-publisher/USAGE.md](tools/china-publisher/USAGE.md)（番茄）与 [tools/china-publisher/QIDIAN-USAGE.md](tools/china-publisher/QIDIAN-USAGE.md)（起点）。登录会话 `.auth_*.json` / `.auth_qidian.json`、分发记录 `.qidian-distribute.json`、配置 `config.json` 与日志均不入库。

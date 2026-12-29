@@ -79,6 +79,10 @@ if grep -rn "bash run.sh\|run.bat / run.sh" "$PUBLISHER" --exclude-dir=__pycache
   echo "✗ china-publisher 仍有旧启动脚本名提示"
   errors=$((errors + 1))
 fi
+if ! grep -q 'qidian)' "$PUBLISHER/start.sh" 2>/dev/null || ! grep -q 'fanqie|番茄' "$PUBLISHER/start.sh" 2>/dev/null; then
+  echo "✗ start.sh 缺少番茄/起点平台选择入口"
+  errors=$((errors + 1))
+fi
 
 # 可执行权限
 for f in "$REPO_ROOT/scripts/install.sh" "$REPO_ROOT/scripts/check.sh" \

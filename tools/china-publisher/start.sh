@@ -1,10 +1,66 @@
 #!/usr/bin/env bash
-# china-publisher launcher (macOS / Linux)
-# 自动挑选一个 Python >= 3.10 且带 tkinter 的解释器。
-# macOS 自带的 /usr/bin/python3 通常是 3.9.6，这里不能只看 PATH 里的 python3。
+# china-publisher 统一启动入口 (macOS / Linux)
+# 由原 fanqie-publisher 的 run.sh 改名并扩展而来：启动时选择番茄 / 起点。
+#
+# 用法：
+#   bash start.sh                    # 交互式选择平台，然后打开对应 GUI
+#   bash start.sh fanqie             # 直接打开番茄 GUI
+#   bash start.sh qidian             # 直接打开起点 GUI
+#   bash start.sh qidian login       # 直接调用起点 CLI（后续参数原样透传）
+#   bash start.sh fanqie --help      # 直接调用番茄 CLI（后续参数原样透传）
+# 环境变量：
+#   CHINA_PUBLISHER_PLATFORM=fanqie|qidian  # 非交互时指定平台，跳过菜单
+#   CHINA_PUBLISHER_PYTHON=/path/to/python3 # 手动指定 Python 解释器
+#   CHINA_PUBLISHER_PW_MIRROR=1             # 使用国内镜像下载 Chromium
 cd "$(dirname "$0")" || exit 1
 
-# 允许手动指定：CHINA_PUBLISHER_PYTHON=/path/to/python3 bash start.sh
+# --- 1) 解析平台参数 -------------------------------------------------------
+PLATFORM=""
+if [ $# -gt 0 ]; then
+    case "$1" in
+        fanqie|番茄|f|-f)
+            PLATFORM="fanqie"; shift ;;
+        qidian|起点|q|-q)
+            PLATFORM="qidian"; shift ;;
+    esac
+fi
+
+if [ -z "$PLATFORM" ]; then
+    PLATFORM="${CHINA_PUBLISHER_PLATFORM:-}"
+fi
+
+if [ -z "$PLATFORM" ]; then
+    if [ -t 0 ]; then
+        echo "=========================================="
+        echo "  china-publisher · 批量上传工具"
+        echo "=========================================="
+        echo "  1) 番茄小说  (fanqie)"
+        echo "  2) 起点中文网 (qidian)"
+        echo "  0) 退出"
+        echo
+        printf "请选择平台 [1/2，回车默认 1]: "
+        IFS= read -r choice || choice=""
+        case "$choice" in
+            2|qidian|起点|Q|q) PLATFORM="qidian" ;;
+            0|exit) echo "已退出。"; exit 0 ;;
+            *) PLATFORM="fanqie" ;;
+        esac
+    else
+        # 非交互环境（脚本/双击无终端）默认番茄，避免卡住
+        PLATFORM="fanqie"
+        echo "[*] 非交互环境，默认使用番茄平台；可用 CHINA_PUBLISHER_PLATFORM=qidian 或 bash start.sh qidian 指定。"
+    fi
+fi
+
+case "$PLATFORM" in
+    fanqie|qidian) ;;
+    *)
+        echo "[!] 未知平台：$PLATFORM（可选 fanqie / qidian）"
+        exit 1 ;;
+esac
+
+# --- 2) 挑选 Python >= 3.10 且带 tkinter 的解释器 --------------------------
+# macOS 自带的 /usr/bin/python3 通常是 3.9.6，这里不能只看 PATH 里的 python3。
 CANDIDATES=()
 if [ -n "$CHINA_PUBLISHER_PYTHON" ]; then
     CANDIDATES+=("$CHINA_PUBLISHER_PYTHON")
@@ -58,7 +114,9 @@ if [ -z "$PY" ]; then
 fi
 
 echo "[*] Python: $PY ($("$PY" --version 2>&1))"
+echo "[*] 平台: $PLATFORM"
 
+# --- 3) 依赖与浏览器内核（幂等） -------------------------------------------
 # 国内网络下载浏览器内核慢时可用镜像加速：CHINA_PUBLISHER_PW_MIRROR=1 bash start.sh
 # （也可自行 export PLAYWRIGHT_DOWNLOAD_HOST=... 覆盖）
 if [ "$CHINA_PUBLISHER_PW_MIRROR" = "1" ] && [ -z "$PLAYWRIGHT_DOWNLOAD_HOST" ]; then
@@ -75,4 +133,17 @@ fi
 # 解决 Playwright 升级后浏览器没同步的"Executable doesn't exist"问题
 "$PY" -m playwright install chromium || { echo "[!] Browser engine install failed"; exit 1; }
 
-"$PY" china_publisher_gui.py
+# --- 4) 启动 GUI 或透传 CLI ------------------------------------------------
+if [ "$PLATFORM" = "qidian" ]; then
+    if [ $# -eq 0 ]; then
+        exec "$PY" qidian_gui.py
+    else
+        exec "$PY" qidian_publisher.py "$@"
+    fi
+else
+    if [ $# -eq 0 ]; then
+        exec "$PY" china_publisher_gui.py
+    else
+        exec "$PY" china_publisher.py "$@"
+    fi
+fi

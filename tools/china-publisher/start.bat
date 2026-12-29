@@ -3,15 +3,31 @@ setlocal
 cd /d "%~dp0"
 
 REM ==========================================================================
-REM  Entry modes:
-REM    (none)      double-click: relaunch self as a HIDDEN process, then exit
-REM    __hidden__  the relaunched hidden instance (normal path, no window)
-REM    debug       run visibly in the current console (troubleshooting)
+REM  Unified launcher for Fanqie / Qidian (renamed from fanqie-publisher run.bat)
+REM    (none)            double-click: choose platform, relaunch HIDDEN, then exit
+REM    fanqie / qidian   explicitly pick platform (GUI)
+REM    debug             run visibly in current console (Fanqie, troubleshooting)
+REM    qidian debug      run visibly in current console (Qidian, troubleshooting)
 REM ==========================================================================
 set "MODE="
+set "PLATFORM_ARG="
 if /i "%~1"=="debug"      set "MODE=debug"
 if /i "%~1"=="__hidden__" set "MODE=hidden"
+if /i "%~2"=="__hidden__" set "MODE=hidden"
+if /i "%~2"=="debug"      set "MODE=debug"
+if /i "%~1"=="fanqie"  set "PLATFORM_ARG=fanqie"
+if /i "%~1"=="qidian"  set "PLATFORM_ARG=qidian"
+if /i "%~1"=="番茄"     set "PLATFORM_ARG=fanqie"
+if /i "%~1"=="起点"     set "PLATFORM_ARG=qidian"
 if defined MODE goto :main
+
+REM ---- choose platform on double-click ----
+if defined CHINA_PUBLISHER_PLATFORM if not defined PLATFORM_ARG set "PLATFORM_ARG=%CHINA_PUBLISHER_PLATFORM%"
+if not defined PLATFORM_ARG (
+    for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $r=[System.Windows.Forms.MessageBox]::Show('Select platform:' + [Environment]::NewLine + [Environment]::NewLine + 'Yes = Fanqie / 番茄小说' + [Environment]::NewLine + 'No = Qidian / 起点中文网' + [Environment]::NewLine + 'Cancel = Exit', 'china-publisher', 'YesNoCancel', 'Question'); @('','','cancel','','','','fanqie','qidian')[[int]$r]"`) do set "PLATFORM_ARG=%%P"
+)
+if /i "%PLATFORM_ARG%"=="cancel" exit /b 0
+if not defined PLATFORM_ARG set "PLATFORM_ARG=fanqie"
 
 REM ---- relaunch self hidden ----
 REM ShowWindow(GetConsoleWindow(), SW_HIDE) does NOT work when Windows Terminal
@@ -20,13 +36,14 @@ REM to WT, not to this cmd process, so hiding our own console handle is a no-op.
 REM The reliable way is to CREATE the process hidden (SW_HIDE in STARTUPINFO),
 REM which WScript.Shell.Run(..., 0) does and WT honors. This visible instance
 REM exits immediately, so at most a brief flash remains.
->"%TEMP%\china_publisher_hide_launch.vbs" echo CreateObject("WScript.Shell").Run """%~f0"" __hidden__", 0, False
+>"%TEMP%\china_publisher_hide_launch.vbs" echo CreateObject("WScript.Shell").Run """%~f0"" %PLATFORM_ARG% __hidden__", 0, False
 wscript "%TEMP%\china_publisher_hide_launch.vbs" >nul 2>nul && exit /b 0
 REM Windows Script Host unavailable (rare: disabled by policy) - run visibly.
 set "MODE=debug"
 
 :main
 set "LOGFILE=%TEMP%\china_publisher_launcher.log"
+if /i "%PLATFORM_ARG%"=="qidian" (set "GUI_SCRIPT=qidian_gui.py") else (set "GUI_SCRIPT=china_publisher_gui.py")
 
 REM ---- detect Python (py launcher first, fallback to python) ----
 set "PYEXE="
@@ -95,9 +112,9 @@ if errorlevel 1 (
 REM ---- launch GUI ----
 if "%MODE%"=="hidden" (
     REM Console is hidden; capture output so a crash is still diagnosable.
-    %PYEXE% china_publisher_gui.py >"%LOGFILE%" 2>&1
+    %PYEXE% %GUI_SCRIPT% >"%LOGFILE%" 2>&1
 ) else (
-    %PYEXE% china_publisher_gui.py
+    %PYEXE% %GUI_SCRIPT%
 )
 set "EXITCODE=%errorlevel%"
 

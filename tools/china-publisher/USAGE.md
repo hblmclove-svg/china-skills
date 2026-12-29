@@ -2,7 +2,7 @@
 
 > 个人定制版 · 上游：`rockbenben/fanqie-publisher`（MIT，见 `LICENSE`）· 改名与整理日期：2026-12-29
 >
-> **起点批量上传已支持**：见 [QIDIAN-USAGE.md](QIDIAN-USAGE.md)，入口 `bash start-qidian.sh` / `python3 qidian_publisher.py`，番茄原功能不变。
+> **起点批量上传已支持**：见 [QIDIAN-USAGE.md](QIDIAN-USAGE.md)；番茄与起点已合并为**同一个启动入口** `start.sh` / `start.bat`，启动时选择平台即可，番茄原功能不变。
 
 把本地章节（`.md` / `.txt`）批量发到番茄小说「作家助手」网页版：自动识别章号、清洗 Markdown、按时间表逐章发布，并**每发一章回平台核对是否真的发出去**。
 
@@ -31,17 +31,27 @@ python3 -m playwright install chromium
 
 国内下载 Chromium 慢时可用镜像：`CHINA_PUBLISHER_PW_MIRROR=1 bash start.sh`；macOS 若自动挑错解释器，用 `CHINA_PUBLISHER_PYTHON=/path/to/python3 bash start.sh` 指定。
 
-## 三、启动
+## 三、启动（统一入口，番茄 / 起点二选一）
 
 ```bash
 # macOS / Linux
 cd tools/china-publisher
-bash start.sh
+bash start.sh                 # 弹菜单选 1 番茄 / 2 起点，回车默认番茄
+bash start.sh fanqie          # 直接进番茄 GUI
+bash start.sh qidian          # 直接进起点 GUI
+bash start.sh qidian login    # 跳过菜单，直接执行起点 CLI（参数原样透传）
+bash start.sh fanqie --help   # 跳过菜单，直接执行番茄 CLI
 
 # Windows
-双击 start.bat（环境就绪时不弹命令行窗口）
-运行异常想看控制台：start.bat debug
+双击 start.bat（弹窗选「是」番茄 /「否」起点，环境就绪时不弹命令行窗口）
+命令行指定平台：start.bat qidian
+运行异常想看控制台：start.bat debug 或 start.bat qidian debug
+
+# 非交互环境 / 脚本里指定默认平台
+CHINA_PUBLISHER_PLATFORM=qidian bash start.sh
 ```
+
+`start-qidian.sh` / `start-qidian.bat` 保留为起点快捷入口（兼容旧用法），其中 `start-qidian.sh` 已简化为转发到 `start.sh qidian "$@"`。
 
 ## 四、日常四步（GUI）
 

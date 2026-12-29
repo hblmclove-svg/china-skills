@@ -29,7 +29,7 @@ bash scripts/check.sh --deep     # 需要时做全量脚本语法检查
 
 重启 WorkBuddy 后，直接说「用 `china-novel-long-write` 继续写」或「用 `china-drama` 开个漫剧项目」。
 
-批量上传工具在 `tools/china-publisher/`：番茄按 [USAGE.md](tools/china-publisher/USAGE.md) 启动 `bash tools/china-publisher/start.sh`；起点按 [QIDIAN-USAGE.md](tools/china-publisher/QIDIAN-USAGE.md) 启动 `bash tools/china-publisher/start-qidian.sh`。
+批量上传工具在 `tools/china-publisher/`，**统一入口 `bash tools/china-publisher/start.sh`**（原 `run.sh`），启动时选「番茄 / 起点」；也可直接 `bash start.sh qidian` 跳过菜单。番茄用法见 [USAGE.md](tools/china-publisher/USAGE.md)，起点用法见 [QIDIAN-USAGE.md](tools/china-publisher/QIDIAN-USAGE.md)。
 
 ## 命名对照（改名前后）
 

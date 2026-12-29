@@ -19,14 +19,14 @@
 
 ```bash
 cd tools/china-publisher
-bash start-qidian.sh login       # 或 python3 qidian_publisher.py login
+bash start.sh qidian login       # 统一入口；等价 bash start-qidian.sh login / python3 qidian_publisher.py login
 ```
 
 会打开可见浏览器到 `https://write.qq.com/portal/dashboard/books`：
 
 1. 手动登录（遇到滑块 / 手机验证 / 实名提示必须人工完成，工具不会绕过）。
 2. 登录成功后回到终端按 **Enter**，会话保存到 `.auth_qidian.json`。
-3. 若用 GUI：`bash start-qidian.sh` → 点「1 登录起点」→ 在浏览器登录 → 点「登录完成并保存」。
+3. 若用 GUI：`bash start.sh`（菜单选「2 起点」）或 `bash start.sh qidian` → 点「1 登录起点」→ 在浏览器登录 → 点「登录完成并保存」。
 
 **账号密码不写入任何文件**；会话文件与分发记录均不入库（已加入 `.gitignore`）。
 
@@ -61,7 +61,7 @@ python3 qidian_publisher.py upload ./chapters --book-id 123456 \
 | `--dry-run` | 只列出将传章节，不联网 |
 | `--headless` | 无头模式（冷启动登录不建议开） |
 
-GUI 方式：`bash start-qidian.sh`（Windows 双击 `start-qidian.bat`），填目录、书籍 ID、书名、卷名后点「3 本地预检」→「4 开始上传」，右侧日志实时显示每章状态；「停止」会在当前章结束后退出。
+GUI 方式：`bash start.sh` 选「2 起点」或 `bash start.sh qidian`（Windows 双击 `start.bat` 选「否」，或直接 `start.bat qidian`；旧快捷入口 `start-qidian.bat` 仍可用），填目录、书籍 ID、书名、卷名后点「3 本地预检」→「4 开始上传」，右侧日志实时显示每章状态；「停止」会在当前章结束后退出。
 
 ## 四、断点续跑与修改模式
 
