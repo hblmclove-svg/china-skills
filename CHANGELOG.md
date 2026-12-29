@@ -30,3 +30,10 @@
 - 补齐上游依赖 `skills/browser-cdp`（扫榜 CDP 前置与 setup 的 14 个已知 skill 之一），仓库共 26 个 skill。
 - `china-publisher` 品牌统一：`start.sh` 提示改 `start.sh`、`start.bat` 弹窗标题改 `china-publisher`、`FanqieGUI` → `ChinaPublisherGUI`、GUI 异常提示改 `start.bat / start.sh`；平台域名与注入 JS 标识符保留。
 - 增强 `scripts/install.sh`（安装后自动校验）与 `scripts/check.sh`（关键模板、旧名残留、启动提示、可执行权限检查，支持 `--deep` 全量语法检查与指定目录校验）；实测临时目录一键安装 26/26 通过。
+
+## 2026-12-29 — china-publisher 支持起点批量上传
+
+- 新增起点适配层 `tools/china-publisher/platforms/qidian.py`：面向阅文作家专区 `write.qq.com`，复用主程序的章节解析、筛选、字数/时间筛选与 0600 权限会话保存；独立 `.auth_qidian.json` 会话与 `.qidian-distribute.json` 分发记录。
+- 支持 `login`（人工过滑块）、`books`、`check`（本地预检）、`upload`（存草稿/立即发布、章节/时间筛选、作家的话、灰度 `--max`、断点续跑与修改模式）、`status`；新增轻量 GUI `qidian_gui.py` 与 `start-qidian.sh/.bat`。
+- 标题按起点规范 `第{章号}章 {标题}` 自动组装（兼容三级编号与中文数字），单章 1–20000 字、首章 ≥1000 字、作家的话 ≤500 字预检；保存后反查 `#ccid=` 并回写分发记录，拿不到 ID 标「部分成功」，安全验证/书名不符按致命错误停止。
+- 新增 `QIDIAN-USAGE.md`，更新 `USAGE.md`、根 `README.md`、`INSTALL.md`、`SOURCES.md`、`CHANGELOG.md` 与校验脚本；模拟编辑页端到端测试（新建/修改/ccid 回写）、标题规范化单测与离线 CLI 全通过。番茄原流程未改动。

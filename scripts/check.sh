@@ -67,6 +67,8 @@ fi
 # china-publisher 核心文件
 PUBLISHER="$REPO_ROOT/tools/china-publisher"
 for f in china_publisher.py china_publisher_gui.py start.sh start.bat requirements.txt LICENSE USAGE.md \
+  qidian_publisher.py qidian_gui.py start-qidian.sh start-qidian.bat QIDIAN-USAGE.md \
+  platforms/qidian.py \
   tools/clean_drafts/clean_drafts.py tools/keep_ahead/keep_ahead.py tools/remap/remap.py; do
   if [[ ! -f "$PUBLISHER/$f" ]]; then
     echo "✗ 缺失 china-publisher 文件: $f"
@@ -79,7 +81,8 @@ if grep -rn "bash run.sh\|run.bat / run.sh" "$PUBLISHER" --exclude-dir=__pycache
 fi
 
 # 可执行权限
-for f in "$REPO_ROOT/scripts/install.sh" "$REPO_ROOT/scripts/check.sh" "$PUBLISHER/start.sh"; do
+for f in "$REPO_ROOT/scripts/install.sh" "$REPO_ROOT/scripts/check.sh" \
+         "$PUBLISHER/start.sh" "$PUBLISHER/start-qidian.sh"; do
   if [[ ! -x "$f" ]]; then
     echo "✗ 缺少可执行权限: ${f#$REPO_ROOT/}"
     errors=$((errors + 1))

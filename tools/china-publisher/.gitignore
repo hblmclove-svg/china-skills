@@ -4,6 +4,8 @@
 .auth_state.json.tmp
 *.tmp
 .gui_state.json
+.auth_qidian.json
+.qidian-distribute.json
 .env
 
 # 本地配置与运行时产物

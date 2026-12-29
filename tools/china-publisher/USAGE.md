@@ -1,6 +1,8 @@
 # china-publisher 使用说明（我的番茄批量上传工具）
 
 > 个人定制版 · 上游：`rockbenben/fanqie-publisher`（MIT，见 `LICENSE`）· 改名与整理日期：2026-12-29
+>
+> **起点批量上传已支持**：见 [QIDIAN-USAGE.md](QIDIAN-USAGE.md)，入口 `bash start-qidian.sh` / `python3 qidian_publisher.py`，番茄原功能不变。
 
 把本地章节（`.md` / `.txt`）批量发到番茄小说「作家助手」网页版：自动识别章号、清洗 Markdown、按时间表逐章发布，并**每发一章回平台核对是否真的发出去**。
 

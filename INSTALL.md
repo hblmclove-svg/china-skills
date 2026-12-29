@@ -25,16 +25,17 @@ bash scripts/check.sh
 - **Codex CLI / ZCode / Antigravity / OpenClaw**：参考 `skills/china-novel-setup/UPGRADING.md` 与 `skills/china-novel-setup/references/deploy-*.md`。调用前缀随宿主变化：`/china-novel-*`、`$china-novel-*`、`/skill china-novel-*` 等。
 - **漫剧套件运行依赖**：带脚本的 7 个技能需 Python 3.9+；`china-drama-edit`（剪辑）与 `china-drama-breakdown`（对标视频测量/反推）另需 `ffmpeg` / `ffprobe`；可选 Remotion 复杂字幕另需 Node.js/npm/npx。
 
-## 四、番茄批量上传工具（china-publisher）
+## 四、批量上传工具（china-publisher：番茄 + 起点）
 
 位于 `tools/china-publisher/`，与 skill 分开存放，不需要装进 `~/.workbuddy/skills/`：
 
 ```bash
 cd tools/china-publisher
-bash start.sh          # macOS / Linux；Windows 双击 start.bat
+bash start.sh          # 番茄：macOS / Linux；Windows 双击 start.bat
+bash start-qidian.sh   # 起点：macOS / Linux；Windows 双击 start-qidian.bat
 ```
 
-首次运行自动装 `playwright` 与 Chromium 内核（需 Python 3.10+ 带 tkinter）。完整用法见 [tools/china-publisher/USAGE.md](tools/china-publisher/USAGE.md)。登录会话 `.auth_*.json`、配置 `config.json` 与日志均不入库。
+首次运行自动装 `playwright` 与 Chromium 内核（需 Python 3.10+ 带 tkinter）。完整用法见 [tools/china-publisher/USAGE.md](tools/china-publisher/USAGE.md)（番茄）与 [tools/china-publisher/QIDIAN-USAGE.md](tools/china-publisher/QIDIAN-USAGE.md)（起点）。登录会话 `.auth_*.json` / `.auth_qidian.json`、分发记录 `.qidian-distribute.json`、配置 `config.json` 与日志均不入库。
 
 ## 五、校验
 
