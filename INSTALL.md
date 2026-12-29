@@ -7,7 +7,7 @@ bash scripts/install.sh
 bash scripts/check.sh
 ```
 
-`install.sh` 只复制/覆盖这 26 个 skill 到 `~/.workbuddy/skills/`，不会删除其他 skill，也不会动小说/漫剧项目目录。装完重启 WorkBuddy 生效。
+`install.sh` 只复制/覆盖这 25 个 skill 到 `~/.workbuddy/skills/`，不会删除其他 skill，也不会动小说/漫剧项目目录。装完重启 WorkBuddy 生效。
 
 手动等价命令：`cp -R skills/. ~/.workbuddy/skills/`。
 
@@ -17,7 +17,6 @@ bash scripts/check.sh
 
 - **小说（`china-novel*`）**：进入小说项目目录，说「按 `@skill:china-novel-setup` 部署」；会生成项目本地 `skills/`、`AGENTS.md`、`.story-deployed`（记录 `agents_version`、`setup_skill_version`、`target_cli`）。长篇连载推荐这种方式。
 - **漫剧（`china-drama*`）**：入口 `china-drama` 负责立项与路由，项目内按阶段维护 `剧本.md`、`视觉设定.md`、`分镜.md`、`图片提示词.md`、`视频提示词.md`（剪辑时加 `剪辑单.md`）。
-- **`chinese-novelist`**：自动维护 `.chinese-novelist/` 目录（偏好记忆、章节状态、书房）。
 
 ## 三、其他 Agent 宿主
 
@@ -42,7 +41,7 @@ bash start.sh          # macOS / Linux；Windows 双击 start.bat
 bash scripts/check.sh
 ```
 
-检查 26 个 skill 目录、`SKILL.md` 的 `name` 字段与版本文件是否齐全。
+检查 25 个 skill 目录、`SKILL.md` 的 `name` 字段与版本文件是否齐全。
 
 ## 六、后续更新上游
 
@@ -52,6 +51,5 @@ bash scripts/check.sh
 | --- | --- | --- |
 | 小说（原 oh-story） | `china-novel/VERSION` = `0.14.0`；setup `1.3.19`；`agents_version: 51` | 上游 `https://github.com/zenstory-ai/oh-story` 看 Releases，取新版后按同样的 `china-novel*` 命名规则改名并同步引用 |
 | 漫剧（原 drama-skills） | 上游 `0.14.3` | 上游 `https://github.com/zenstory-ai/drama-skills`，取新版后按 `china-drama*` 规则改名 |
-| `chinese-novelist` | `2.4.0` | `npx skills add PenglongHuang/chinese-novelist-skill` 后同步回本仓库 |
 
-> 改名速查：`story` → `china-novel`，`story-<x>` → `china-novel-<x>`，`short-drama` → `china-drama`，`short-drama-<x>` → `china-drama-<x>`；`chinese-novelist` 不动。
+> 改名速查：`story` → `china-novel`，`story-<x>` → `china-novel-<x>`，`short-drama` → `china-drama`，`short-drama-<x>` → `china-drama-<x>`。

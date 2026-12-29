@@ -6,10 +6,10 @@
 
 | 项目 | 工具 | 结果 |
 | --- | --- | --- |
-| 《被灭门后，我杀穿了苍玄界》 | `chinese-novelist` | 200 章 / 411,731 汉字（官方口径约 41.2 万字），第四阶段校验 200/200 通过 |
+| 《被灭门后，我杀穿了苍玄界》 | `chinese-novelist`（历史使用，已从本仓库移除） | 200 章 / 411,731 汉字（官方口径约 41.2 万字），第四阶段校验 200/200 通过 |
 | 《你占便宜，我领返利》 | `china-novel*` 套件（原 oh-story，generic 部署，agents_version 51） | 日更连载，按细纲逐章写，带追踪状态与审查 |
 
-**结论**：想要自动一口气铺完一本、少操心章节状态 → `chinese-novelist`；想要长篇连载逐章打磨、可查账查伏笔、可反复审查改稿 → `china-novel*` 套件。
+**结论**：现在仓库统一用 `china-novel*` 套件做长篇连载逐章打磨、可查账查伏笔、可反复审查改稿；`china-drama*` 套件走漫剧流程。
 
 ## 二、我的偏好基线（来自 `user-preferences.json` 与项目实践）
 
@@ -53,5 +53,4 @@
 /china-novel-cover          # 封面
 /china-novel-publish        # 建书资料
 /china-novel                # 路由入口 / 本地 Dashboard
-使用 chinese-novelist 帮我写一部小说
 ```

@@ -91,7 +91,7 @@ python3 china_publisher.py clean-drafts --run                                 # 
 
 ## 六、和我写小说流程怎么接
 
-1. 用 `china-novel-long-write`（或 `chinese-novelist`）定稿章节正文，导出为 `第N章_标题.md` 放到同一个章节文件夹。
+1. 用 `china-novel-long-write` 定稿章节正文，导出为 `第N章_标题.md` 放到同一个章节文件夹。
 2. 上传前先 `audit` 或在 GUI 点「检查缺口」，确认位置与章号一致。
 3. 新书用「定时发布 / 接着上次往后排」；改稿用「修改内容」；只挪时间用「修改排期」。
 4. 每天排几章按账号字数额度倒推：`每天章数 × 30 × 章均字数`，留 1–2 成余量（撞月度上限只能等下月）。

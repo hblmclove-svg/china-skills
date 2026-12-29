@@ -13,7 +13,6 @@ EXPECTED=(
   china-drama-edit china-drama-image-prompts china-drama-novel-analyze
   china-drama-produce china-drama-review china-drama-storyboard
   china-drama-video-prompts china-drama-write
-  chinese-novelist
 )
 
 errors=0
